@@ -154,3 +154,7 @@ commands.
   largest value that fits. A fillet too large for the die is refused by SolidCraft's fillet.
 - Embossed numbers on the face resting on the bed will need supports. Engraved and inlaid ones
   print fine there.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

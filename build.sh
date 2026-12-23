@@ -14,7 +14,7 @@ cargo build --release --lib --target wasm32-unknown-unknown
 out=dist/solidcraft-dice
 rm -rf "$out"; mkdir -p "$out"
 wasm-tools component new "${CARGO_TARGET_DIR:-target}/wasm32-unknown-unknown/release/solidcraft_dice.wasm" -o "$out/plugin.wasm"
-cp plugin.json README.md "$out/"
+cp plugin.json README.md LICENSE "$out/"
 
 version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
 (cd dist && rm -f "solidcraft-dice-$version.zip" && python3 -m zipfile -c "solidcraft-dice-$version.zip" solidcraft-dice)
