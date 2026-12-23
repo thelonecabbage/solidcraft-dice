@@ -1,0 +1,26 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d8",
+    "numbering": "roman",
+    "treatment": "embossed",
+    "depth": 0.4
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d8",
+        "bodies": [
+          "d8"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3547.4
+      }
+    },
+    "tolerance": 0.02
+  }
+}

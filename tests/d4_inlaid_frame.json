@@ -1,0 +1,28 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d4",
+    "diameter": 24,
+    "treatment": "inlaid",
+    "frame_width": 1.2,
+    "frame_height": 0.5
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d4",
+        "bodies": [
+          "d4",
+          "d4 inlay"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 2557.7
+      }
+    },
+    "tolerance": 0.02
+  }
+}

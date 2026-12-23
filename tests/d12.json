@@ -1,0 +1,24 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d12",
+    "diameter": 18
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d12",
+        "bodies": [
+          "d12"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3989.1
+      }
+    },
+    "tolerance": 0.02
+  }
+}

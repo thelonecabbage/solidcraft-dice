@@ -1,0 +1,330 @@
+{
+  "id": "solidcraft-dice",
+  "name": "Dice",
+  "version": "0.1.0",
+  "description": "Polyhedral dice generator: d4, d6, d8, d10, d12, d20 and d100 with Arabic, Roman, pip or custom SVG numbering, engraved, embossed or inlaid, with rounded corners and framed faces. Builds editable SolidCraft features.",
+  "min_host_version": "0.70.0",
+  "capabilities": [
+    "commands@0.1"
+  ],
+  "runtime": {
+    "module": "plugin.wasm",
+    "commands": [
+      "solid.box",
+      "solid.split_body",
+      "solid.sphere",
+      "solid.fillet",
+      "sketch.create",
+      "sketch.text",
+      "sketch.insert_svg",
+      "sketch.finish",
+      "sketch.cancel",
+      "solid.extrude",
+      "solid.combine",
+      "body.rename",
+      "appearance.assign"
+    ],
+    "limits": {
+      "deadline_ms": 30000,
+      "fuel": 400000000,
+      "memory_mib": 64
+    },
+    "entries": [
+      {
+        "name": "make-dice",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "menu",
+            "name": "Dice"
+          },
+          {
+            "kind": "ribbon",
+            "name": "Dice"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "x-solidcraft-field-order": "declared",
+          "properties": {
+            "sides": {
+              "title": "Die",
+              "type": "string",
+              "default": "d20",
+              "oneOf": [
+                {
+                  "const": "d4",
+                  "title": "d4 (tetrahedron)"
+                },
+                {
+                  "const": "d6",
+                  "title": "d6 (cube)"
+                },
+                {
+                  "const": "d8",
+                  "title": "d8 (octahedron)"
+                },
+                {
+                  "const": "d10",
+                  "title": "d10 (trapezohedron)"
+                },
+                {
+                  "const": "d12",
+                  "title": "d12 (dodecahedron)"
+                },
+                {
+                  "const": "d20",
+                  "title": "d20 (icosahedron)"
+                },
+                {
+                  "const": "d100",
+                  "title": "d100 (percentile d10, 00–90)"
+                }
+              ]
+            },
+            "diameter": {
+              "title": "Diameter",
+              "type": "number",
+              "unit": "mm",
+              "default": 16,
+              "minimum": 3,
+              "maximum": 500,
+              "description": "Size of the die, measured as Size measured says."
+            },
+            "size_measured": {
+              "title": "Size measured",
+              "type": "string",
+              "default": "across_faces",
+              "oneOf": [
+                {
+                  "const": "across_faces",
+                  "title": "Across faces (d4: base to tip)"
+                },
+                {
+                  "const": "across_corners",
+                  "title": "Across corners"
+                }
+              ]
+            },
+            "numbering": {
+              "title": "Numbering style",
+              "type": "string",
+              "default": "arabic",
+              "oneOf": [
+                {
+                  "const": "arabic",
+                  "title": "Arabic (1, 2, 3)"
+                },
+                {
+                  "const": "roman",
+                  "title": "Roman (I, II, III)"
+                },
+                {
+                  "const": "pips",
+                  "title": "Pips"
+                },
+                {
+                  "const": "custom",
+                  "title": "Custom symbols (SVG)"
+                }
+              ]
+            },
+            "custom_svg": {
+              "title": "Custom symbols (SVG)",
+              "type": "string",
+              "default": "",
+              "description": "For Custom numbering: one symbol per value, lowest value first. Paste <svg>…</svg> documents one after another, or one SVG path (d=\"…\") per line, or one .svg file path per line."
+            },
+            "font": {
+              "title": "Font",
+              "type": "string",
+              "default": "",
+              "description": "An installed font family or a .ttf/.otf path. Empty: the built-in Liberation Sans."
+            },
+            "bold": {
+              "title": "Bold",
+              "type": "boolean",
+              "default": false,
+              "description": "Use the named font's bold face (the built-in font has none)."
+            },
+            "number_height": {
+              "title": "Number height",
+              "type": "number",
+              "unit": "%",
+              "default": 45,
+              "minimum": 5,
+              "maximum": 100,
+              "description": "Cap height as a share of the face's flat inscribed circle (inside the frame). Numbers that would not fit are made smaller."
+            },
+            "treatment": {
+              "title": "Number treatment",
+              "type": "string",
+              "default": "engraved",
+              "oneOf": [
+                {
+                  "const": "engraved",
+                  "title": "Engraved"
+                },
+                {
+                  "const": "embossed",
+                  "title": "Embossed"
+                },
+                {
+                  "const": "inlaid",
+                  "title": "Inlaid (separate body for a second colour)"
+                }
+              ]
+            },
+            "depth": {
+              "title": "Engrave depth / emboss height",
+              "type": "number",
+              "unit": "mm",
+              "default": 0.6,
+              "minimum": 0.05,
+              "maximum": 10
+            },
+            "six_nine_marker": {
+              "title": "6 / 9 marker",
+              "type": "string",
+              "default": "dot",
+              "oneOf": [
+                {
+                  "const": "dot",
+                  "title": "Dot"
+                },
+                {
+                  "const": "underline",
+                  "title": "Underline"
+                },
+                {
+                  "const": "none",
+                  "title": "None"
+                }
+              ]
+            },
+            "corner_radius": {
+              "title": "Corner roundness",
+              "type": "number",
+              "unit": "mm",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Fillet: edge fillet radius. Sphere: how far each corner is shaved off. 0: sharp."
+            },
+            "corner_style": {
+              "title": "Rounding style",
+              "type": "string",
+              "default": "fillet",
+              "oneOf": [
+                {
+                  "const": "fillet",
+                  "title": "Fillet every edge"
+                },
+                {
+                  "const": "sphere",
+                  "title": "Sphere (tumbled corners)"
+                }
+              ]
+            },
+            "frame_width": {
+              "title": "Frame width",
+              "type": "number",
+              "unit": "mm",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Width of the raised border left round each face. 0: no frame."
+            },
+            "frame_height": {
+              "title": "Frame height",
+              "type": "number",
+              "unit": "mm",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 20,
+              "description": "How far the face panel is recessed inside the frame. 0: no frame."
+            },
+            "frame_radius": {
+              "title": "Frame corner radius",
+              "type": "number",
+              "unit": "mm",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 100,
+              "description": "Rounds the inside corners of the recessed panel."
+            },
+            "arrangement": {
+              "title": "Number arrangement",
+              "type": "string",
+              "default": "conventional",
+              "oneOf": [
+                {
+                  "const": "conventional",
+                  "title": "Conventional (opposite faces add up)"
+                },
+                {
+                  "const": "sequential",
+                  "title": "Sequential"
+                },
+                {
+                  "const": "randomized",
+                  "title": "Randomized"
+                }
+              ]
+            },
+            "seed": {
+              "title": "Random seed",
+              "type": "integer",
+              "default": 1,
+              "minimum": 0,
+              "maximum": 999999,
+              "description": "For Randomized: the same seed gives the same die."
+            },
+            "d10_numbers": {
+              "title": "d10 numbers",
+              "type": "string",
+              "default": "0-9",
+              "oneOf": [
+                {
+                  "const": "0-9",
+                  "title": "0–9"
+                },
+                {
+                  "const": "1-10",
+                  "title": "1–10"
+                }
+              ]
+            },
+            "lay_flat": {
+              "title": "Rest on a face",
+              "type": "boolean",
+              "default": true,
+              "description": "Turn the die so a face lies on the XY plane, ready to print."
+            },
+            "body_name": {
+              "title": "Body name",
+              "type": "string",
+              "default": "",
+              "description": "Empty: d4, d6 … d100."
+            },
+            "die_color": {
+              "title": "Die colour",
+              "type": "string",
+              "default": "#f1ede4"
+            },
+            "number_color": {
+              "title": "Inlay colour",
+              "type": "string",
+              "default": "#1f2a44"
+            }
+          },
+          "required": [
+            "sides",
+            "diameter"
+          ]
+        }
+      }
+    ]
+  }
+}

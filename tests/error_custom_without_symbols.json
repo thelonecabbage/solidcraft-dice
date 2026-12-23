@@ -1,0 +1,11 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d6",
+    "numbering": "custom"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "SVG"
+  }
+}

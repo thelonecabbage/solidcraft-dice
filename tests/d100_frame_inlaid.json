@@ -1,0 +1,29 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d100",
+    "diameter": 18,
+    "frame_width": 0.8,
+    "frame_height": 0.5,
+    "frame_radius": 1.5,
+    "treatment": "inlaid"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d100",
+        "bodies": [
+          "d100",
+          "d100 inlay"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 4162.0
+      }
+    },
+    "tolerance": 0.02
+  }
+}

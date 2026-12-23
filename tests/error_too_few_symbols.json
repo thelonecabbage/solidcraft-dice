@@ -1,0 +1,12 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d8",
+    "numbering": "custom",
+    "custom_svg": "M 0 0 L 1 0 L 0 1 Z"
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "needs 8"
+  }
+}

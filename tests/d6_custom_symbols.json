@@ -1,0 +1,25 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d6",
+    "numbering": "custom",
+    "custom_svg": "M 0 -10 L 2.9 -4 L 9.5 -3.1 L 4.8 1.5 L 5.9 8.1 L 0 5 L -5.9 8.1 L -4.8 1.5 L -9.5 -3.1 L -2.9 -4 Z\nM -8 -8 L 8 -8 L 8 8 L -8 8 Z\nM 0 -9 L 9 8 L -9 8 Z\nM -9 0 A 9 9 0 1 0 9 0 A 9 9 0 1 0 -9 0 Z\nM -2 -9 L 2 -9 L 2 9 L -2 9 Z\nM 0 -9 L 9 0 L 0 9 L -9 0 Z"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d6",
+        "bodies": [
+          "d6"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3933.7
+      }
+    },
+    "tolerance": 0.02
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d20",
+    "diameter": 16,
+    "frame_width": 5,
+    "frame_height": 0.5
+  },
+  "expect": {
+    "error": "invalid_input",
+    "message": "frame"
+  }
+}

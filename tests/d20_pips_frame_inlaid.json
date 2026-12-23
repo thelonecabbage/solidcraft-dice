@@ -1,0 +1,30 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d20",
+    "diameter": 22,
+    "numbering": "pips",
+    "treatment": "inlaid",
+    "frame_width": 1,
+    "frame_height": 0.5,
+    "frame_radius": 0.8
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d20",
+        "bodies": [
+          "d20",
+          "d20 inlay"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 2,
+      "total": {
+        "volume_mm3": 6319.3
+      }
+    },
+    "tolerance": 0.02
+  }
+}

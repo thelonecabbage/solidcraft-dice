@@ -1,0 +1,25 @@
+{
+  "entry": "make-dice",
+  "params": {
+    "sides": "d10",
+    "numbering": "pips",
+    "d10_numbers": "1-10"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "die": "d10",
+        "bodies": [
+          "d10"
+        ]
+      }
+    },
+    "model": {
+      "body_count": 1,
+      "total": {
+        "volume_mm3": 3133.7
+      }
+    },
+    "tolerance": 0.02
+  }
+}
